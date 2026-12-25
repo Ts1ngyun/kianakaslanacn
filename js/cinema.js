@@ -545,7 +545,7 @@
   }
   syncMusicMood();
 
-  /* ── Secret code gate for FlyMe2theMoon (↑↑↓↓←→←→ABAB) ────────────────────── */
+  /* ── Secret code gate for FlyMe2theMoon (↑↑↓↓←→←→BABA) ────────────────────── */
   const moonSection = document.getElementById('moon-run');
   const gameGate = document.getElementById('game-gate');
   const gamePanel = document.getElementById('game-panel');
@@ -555,7 +555,7 @@
   const SECRET = [
     'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
     'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
-    'KeyA', 'KeyB', 'KeyA', 'KeyB'
+    'KeyB', 'KeyA', 'KeyB', 'KeyA'
   ];
   let matched = 0;
   let unlocked = false;
@@ -574,12 +574,7 @@
     return 0;
   }
   function paintSlots() {
-    const hitCount = Math.min(matched, codeSlots.length);
-    const chargeCount = matched > codeSlots.length ? (matched - codeSlots.length) * 2 : 0;
-    codeSlots.forEach((slot, i) => {
-      slot.classList.toggle('is-hit', i < hitCount);
-      slot.classList.toggle('is-charge', i < chargeCount);
-    });
+    codeSlots.forEach((slot, i) => slot.classList.toggle('is-hit', i < matched));
   }
   function unlockGame() {
     if (unlocked) return;
