@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[S12]全面战场攻防地图轮换</title>
+  <style>
+    /* Default: Bright Light Theme */
+    :root,
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f3f7fc;
+      --bg-glow-1: rgba(16, 185, 129, 0.13);
+      --bg-glow-2: rgba(56, 189, 248, 0.14);
+      --bg-grid: rgba(15, 23, 42, 0.05);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-2: #f7fafd;
+      --surface-inset: #eef4fa;
+      --border: #dce6f2;
+      --border-strong: #c5d5e8;
+      --text: #0f172a;
+      --muted: #556982;
+      --accent: #059669;
+      --accent-bright: #10b981;
+      --accent-2: #0284c7;
+      --accent-soft: rgba(16, 185, 129, 0.11);
+      --accent-border: rgba(16, 185, 129, 0.42);
+      --accent-glow: rgba(16, 185, 129, 0.22);
+      --map-gradient: linear-gradient(95deg, #047857 0%, #0284c7 100%);
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --bili: #e84e7c;
+      --bili-bg: #fff1f5;
+      --bili-border: #fbcfe8;
+      --gh-bg: #f1f5f9;
+      --gh-text: #0f172a;
+      --gh-border: #cbd5e1;
+      --hero-bg:
+        radial-gradient(circle at 92% 10%, rgba(16, 185, 129, 0.13), transparent 45%),
+        radial-gradient(circle at 8% 95%, rgba(56, 189, 248, 0.11), transparent 44%),
+        #ffffff;
+      --track-bg: #e2ecf5;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.1);
+      --radius: 16px;
+    }
+
+    /* Optional Dark Theme */
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #080d14;
+      --bg-glow-1: rgba(30, 230, 168, 0.14);
+      --bg-glow-2: rgba(56, 189, 248, 0.11);
+      --bg-grid: rgba(148, 163, 184, 0.05);
+      --surface: rgba(17, 25, 36, 0.88);
+      --surface-2: rgba(24, 35, 49, 0.9);
+      --surface-inset: rgba(7, 11, 16, 0.62);
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(148, 163, 184, 0.32);
+      --text: #eef4fb;
+      --muted: #8fa3b8;
+      --accent: #1ee6a8;
+      --accent-bright: #2ef2b6;
+      --accent-2: #38bdf8;
+      --accent-soft: rgba(30, 230, 168, 0.14);
+      --accent-border: rgba(30, 230, 168, 0.45);
+      --accent-glow: rgba(30, 230, 168, 0.3);
+      --map-gradient: linear-gradient(95deg, #2ef2b6 0%, #67e8f9 100%);
+      --amber: #fcd34d;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --amber-border: rgba(251, 191, 36, 0.42);
+      --bili: #fb7299;
+      --bili-bg: rgba(251, 114, 153, 0.13);
+      --bili-border: rgba(251, 114, 153, 0.42);
+      --gh-bg: rgba(255, 255, 255, 0.07);
+      --gh-text: #f8fafc;
+      --gh-border: rgba(148, 163, 184, 0.28);
+      --hero-bg:
+        radial-gradient(circle at 92% 10%, rgba(30, 230, 168, 0.18), transparent 46%),
+        radial-gradient(circle at 8% 95%, rgba(56, 189, 248, 0.1), transparent 44%),
+        rgba(17, 25, 36, 0.9);
+      --track-bg: rgba(255, 255, 255, 0.09);
+      --shadow: 0 16px 38px rgba(0, 0, 0, 0.42);
+      --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.48);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 15% -5%, var(--bg-glow-1), transparent 60%),
+        radial-gradient(ellipse 75% 45% at 88% 0%, var(--bg-glow-2), transparent 58%),
+        radial-gradient(circle at 1px 1px, var(--bg-grid) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 44px;
+      line-height: 1.55;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Top Creator & Social Banner (At the Very Top) */
+    .top-social-bar {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .top-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .top-bar-caption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .theme-toggle svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .social-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .social-tile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid var(--border);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .social-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .social-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .social-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .tile-gh {
+      background: var(--gh-bg);
+      border-color: var(--gh-border);
+    }
+
+    .tile-gh .social-icon {
+      background: var(--surface);
+      color: var(--gh-text);
+      border: 1px solid var(--border);
+    }
+
+    .tile-star {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .tile-star .social-icon {
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--amber);
+    }
+
+    .tile-bili {
+      background: var(--bili-bg);
+      border-color: var(--bili-border);
+    }
+
+    .tile-bili .social-icon {
+      background: rgba(251, 114, 153, 0.18);
+      color: var(--bili);
+    }
+
+    .social-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .social-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .social-desc {
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 4px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 8px var(--accent-glow);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    h1 {
+      font-size: 1.48rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .clock {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .clock strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Hero Current Map Card */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--hero-bg);
+      border-color: var(--accent-border);
+    }
+
+    .hero-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .current-sentence {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1.25;
+    }
+
+    .current-sentence .map-name {
+      background: var(--map-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-left: 4px;
+    }
+
+    .slot-pill {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
+    .hero-stats {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .next-preview {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .next-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .countdown-box {
+      text-align: right;
+    }
+
+    .countdown-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .countdown {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+    }
+
+    .progress-track {
+      margin-top: 14px;
+      width: 100%;
+      height: 9px;
+      background: var(--track-bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-bright), var(--accent-2));
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.45s linear;
+    }
+
+    /* 4-step Flow Strip */
+    .flow-strip {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .flow-node {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .flow-node:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .flow-node.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .flow-node.next {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .flow-kicker {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .flow-node.active .flow-kicker {
+      color: var(--accent);
+    }
+
+    .flow-node.next .flow-kicker {
+      color: var(--amber);
+    }
+
+    .flow-name {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .flow-time {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 15px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Query Panel */
+    .query-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .query-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .query-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input[type="datetime-local"],
+    select {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="datetime-local"]:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn,
+    .btn-sm {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .btn-sm {
+      padding: 9px 12px;
+      font-size: 0.82rem;
+    }
+
+    .chip-btn:hover,
+    .btn-sm:hover {
+      color: var(--accent);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .query-result {
+      font-size: 0.92rem;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      min-height: 68px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .query-result.flash {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .query-result .highlight {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .query-result .sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Schedule List */
+    .map-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 10px;
+    }
+
+    .map-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .map-item:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .map-item.is-current {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .map-item.is-next {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .map-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .map-item-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .map-seq {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      background: var(--surface-inset);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .tag-now {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .tag-now {
+      color: #032118;
+    }
+
+    .tag-next {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .map-time {
+      font-size: 0.81rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      padding-top: 2px;
+    }
+
+    details {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 14px;
+      text-align: left;
+      box-shadow: var(--shadow);
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    .calib-row {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .calib-row select {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    @media (max-width: 720px) {
+      .query-grid,
+      .social-links {
+        grid-template-columns: 1fr;
+      }
+      .flow-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .current-sentence {
+        font-size: 1.65rem;
+      }
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+      .countdown-box {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Author & Social Banner + Theme Switcher -->
+    <nav class="top-social-bar" aria-label="作者主页与主题切换">
+      <div class="top-bar-row">
+        <div class="top-bar-caption">
+          <span>觉得好用欢迎点个 Star 支持，也可以来 B 站找我玩</span>
+        </div>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换浅色或深色主题">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+          <span id="themeText">切换深色</span>
+        </button>
+      </div>
+
+      <div class="social-links">
+        <a class="social-tile tile-gh" href="https://github.com/Ts1ngyun" target="_blank" rel="noopener noreferrer">
+          <div class="social-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </div>
+          <div class="social-text">
+            <span class="social-name">GitHub 主页 · Ts1ngyun</span>
+            <span class="social-desc">github.com/Ts1ngyun</span>
+          </div>
+        </a>
+
+        <a class="social-tile tile-star" href="https://github.com/Ts1ngyun/s12-map-rotation" target="_blank" rel="noopener noreferrer">
+          <div class="social-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="social-text">
+            <span class="social-name">求个 Star ⭐ 支持一下</span>
+            <span class="social-desc">点此前往开源仓库</span>
+          </div>
+        </a>
+
+        <a class="social-tile tile-bili" href="https://space.bilibili.com/405797810" target="_blank" rel="noopener noreferrer">
+          <div class="social-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373z"/></svg>
+          </div>
+          <div class="social-text">
+            <span class="social-name">B站 · -・_・- 的个人空间</span>
+            <span class="social-desc">哔哩哔哩个人主页</span>
+          </div>
+        </a>
+      </div>
+    </nav>
+
+    <header>
+      <div class="brand">
+        <div class="brand-eyebrow">
+          <span class="pulse-dot"></span>
+          <span>WARFARE ROTATION · UTC+8</span>
+        </div>
+        <h1>
+          <span>[S12]全面战场攻防地图轮换</span>
+          <span class="badge">30分钟一变</span>
+        </h1>
+      </div>
+
+      <div class="clock">
+        <span>北京时间</span>
+        <strong id="bjClock">--:--:--</strong>
+      </div>
+    </header>
+
+    <!-- Current Map Hero -->
+    <section class="card hero">
+      <div class="hero-head">
+        <div class="current-sentence">
+          当前地图是<span class="map-name" id="currentMapName">--</span>
+        </div>
+        <div class="slot-pill" id="currentSlotRange">--:-- - --:--</div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="next-preview">
+          <span>下一张轮换</span>
+          <span class="next-chip" id="nextMapName">--</span>
+          <span id="nextSlotRange">(--:-- - --:--)</span>
+        </div>
+        <div class="countdown-box">
+          <div class="countdown-label">距离切换还剩</div>
+          <div class="countdown" id="countdownText">--:--</div>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="flow-strip" id="flowStrip"></div>
+    </section>
+
+    <!-- Query Panel -->
+    <section class="card">
+      <div class="section-header">
+        <div class="section-title">地图轮换查询（以北京时间为准）</div>
+      </div>
+      <div class="query-grid">
+        <!-- Query by Time -->
+        <div class="query-box">
+          <div class="query-label">按北京时间查地图</div>
+          <div class="input-row">
+            <input type="datetime-local" id="queryTimeInput" />
+            <button type="button" class="btn-sm" id="btnNow">现在</button>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip-btn" data-offset-min="30">+30分</button>
+            <button type="button" class="chip-btn" data-offset-min="60">+1小时</button>
+            <button type="button" class="chip-btn" data-offset-min="120">+2小时</button>
+            <button type="button" class="chip-btn" data-bj-hour="20">今晚20:00</button>
+          </div>
+          <div class="query-result" id="timeQueryResult">
+            <span>请选择时间查询</span>
+          </div>
+        </div>
+
+        <!-- Query by Map -->
+        <div class="query-box">
+          <div class="query-label">按地图查下次轮换时间</div>
+          <div class="input-row">
+            <select id="queryMapSelect"></select>
+          </div>
+          <div class="query-result" id="mapQueryResult">
+            <span>请选择地图查询</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Rotation Schedule -->
+    <section class="card">
+      <div class="section-header">
+        <div class="section-title">完整轮换表（共 13 张 · 一轮 6.5 小时）</div>
+        <div class="tabs">
+          <button type="button" class="tab-btn active" id="tabUpcoming">即将轮换</button>
+          <button type="button" class="tab-btn" id="tabOrder">固定顺序</button>
+        </div>
+      </div>
+      <div class="map-list" id="mapList"></div>
+    </section>
+
+    <footer>
+      <div>轮换顺序：摩格旧城区 → 天际港 → 烬区 → 攀升 → 临界点 → 贯穿 → 堑壕战 → 刀锋 → 断轨 → 风暴眼 → 断层 → 金字塔 → 余震</div>
+      <details>
+        <summary>如遇停服维护导致轮换偏移，点此手动校准</summary>
+        <div class="calib-row">
+          <span style="font-size:0.8rem;color:var(--muted);">当前实际地图：</span>
+          <select id="calibSelect"></select>
+          <button type="button" class="btn-sm" id="btnCalibApply">应用校准</button>
+          <button type="button" class="btn-sm" id="btnCalibReset">恢复默认</button>
+        </div>
+      </details>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const MAPS = [
+        "摩格旧城区",
+        "天际港",
+        "烬区",
+        "攀升",
+        "临界点",
+        "贯穿",
+        "堑壕战",
+        "刀锋",
+        "断轨",
+        "风暴眼",
+        "断层",
+        "金字塔",
+        "余震"
+      ];
+
+      const SLOT_MS = 30 * 60 * 1000;
+      const BJ_OFFSET_MS = 8 * 60 * 60 * 1000;
+
+      // Anchor: Beijing Time 2026-12-25 18:00:00 (UTC 10:00:00) -> 烬区 (index 2)
+      const DEFAULT_ANCHOR_UTC_MS = Date.UTC(2026, 11, 25, 10, 0, 0);
+      const DEFAULT_ANCHOR_INDEX = 2;
+
+      const OFFSET_KEY = "s12_warfare_map_offset_v1";
+      const THEME_KEY = "s12_warfare_theme_v1";
+
+      // Theme setup (default: light)
+      const themeToggleBtn = document.getElementById("themeToggle");
+      const themeIconEl = document.getElementById("themeIcon");
+      const themeTextEl = document.getElementById("themeText");
+      const MOON_SVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      const SUN_SVG = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+
+      function applyTheme(theme) {
+        const t = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+        if (t === "dark") {
+          themeIconEl.innerHTML = SUN_SVG;
+          themeTextEl.textContent = "切换浅色";
+        } else {
+          themeIconEl.innerHTML = MOON_SVG;
+          themeTextEl.textContent = "切换深色";
+        }
+      }
+
+      let currentTheme = "light";
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === "dark" || savedTheme === "light") {
+          currentTheme = savedTheme;
+        }
+      } catch (e) {}
+      applyTheme(currentTheme);
+
+      themeToggleBtn.addEventListener("click", () => {
+        currentTheme = currentTheme === "light" ? "dark" : "light";
+        applyTheme(currentTheme);
+        try {
+          localStorage.setItem(THEME_KEY, currentTheme);
+        } catch (e) {}
+      });
+
+      // Rotation state
+      let indexOffset = 0;
+      try {
+        const saved = localStorage.getItem(OFFSET_KEY);
+        if (saved !== null && !Number.isNaN(parseInt(saved, 10))) {
+          indexOffset = parseInt(saved, 10);
+        }
+      } catch (e) {}
+
+      let viewMode = "upcoming";
+      let lastRenderedSlot = null;
+
+      function mod(n, m) {
+        return ((n % m) + m) % m;
+      }
+
+      function getBJParts(utcMs) {
+        const d = new Date(utcMs + BJ_OFFSET_MS);
+        return {
+          year: d.getUTCFullYear(),
+          month: d.getUTCMonth() + 1,
+          day: d.getUTCDate(),
+          hour: d.getUTCHours(),
+          minute: d.getUTCMinutes(),
+          second: d.getUTCSeconds()
+        };
+      }
+
+      function pad(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function formatBJClock(utcMs) {
+        const p = getBJParts(utcMs);
+        return `${p.year}-${pad(p.month)}-${pad(p.day)} ${pad(p.hour)}:${pad(p.minute)}:${pad(p.second)}`;
+      }
+
+      function formatBJDateTimeLocal(utcMs) {
+        const p = getBJParts(utcMs);
+        return `${p.year}-${pad(p.month)}-${pad(p.day)}T${pad(p.hour)}:${pad(p.minute)}`;
+      }
+
+      function formatBJShortSlot(slotStartUtcMs, referenceUtcMs) {
+        const start = getBJParts(slotStartUtcMs);
+        const end = getBJParts(slotStartUtcMs + SLOT_MS);
+        const startDayNum = Math.floor((slotStartUtcMs + BJ_OFFSET_MS) / 86400000);
+        const refDayNum = Math.floor((referenceUtcMs + BJ_OFFSET_MS) / 86400000);
+        const dayDiff = startDayNum - refDayNum;
+
+        let dayPrefix = "";
+        if (dayDiff === 1) {
+          dayPrefix = "明天 ";
+        } else if (dayDiff === -1) {
+          dayPrefix = "昨天 ";
+        } else if (dayDiff !== 0) {
+          dayPrefix = `${pad(start.month)}-${pad(start.day)} `;
+        }
+        return `${dayPrefix}${pad(start.hour)}:${pad(start.minute)} - ${pad(end.hour)}:${pad(end.minute)}`;
+      }
+
+      function getSlotInfo(utcMs) {
+        const slotDiff = Math.floor((utcMs - DEFAULT_ANCHOR_UTC_MS) / SLOT_MS);
+        const slotStartUtcMs = DEFAULT_ANCHOR_UTC_MS + slotDiff * SLOT_MS;
+        const slotEndUtcMs = slotStartUtcMs + SLOT_MS;
+        const mapIndex = mod(DEFAULT_ANCHOR_INDEX + slotDiff + indexOffset, MAPS.length);
+        return {
+          slotDiff,
+          slotStartUtcMs,
+          slotEndUtcMs,
+          mapIndex,
+          mapName: MAPS[mapIndex]
+        };
+      }
+
+      const bjClockEl = document.getElementById("bjClock");
+      const currentMapNameEl = document.getElementById("currentMapName");
+      const currentSlotRangeEl = document.getElementById("currentSlotRange");
+      const nextMapNameEl = document.getElementById("nextMapName");
+      const nextSlotRangeEl = document.getElementById("nextSlotRange");
+      const countdownTextEl = document.getElementById("countdownText");
+      const progressFillEl = document.getElementById("progressFill");
+      const flowStripEl = document.getElementById("flowStrip");
+      const queryTimeInput = document.getElementById("queryTimeInput");
+      const timeQueryResult = document.getElementById("timeQueryResult");
+      const queryMapSelect = document.getElementById("queryMapSelect");
+      const mapQueryResult = document.getElementById("mapQueryResult");
+      const mapListEl = document.getElementById("mapList");
+      const tabUpcomingBtn = document.getElementById("tabUpcoming");
+      const tabOrderBtn = document.getElementById("tabOrder");
+      const calibSelect = document.getElementById("calibSelect");
+
+      MAPS.forEach((name, idx) => {
+        const opt1 = document.createElement("option");
+        opt1.value = idx;
+        opt1.textContent = `#${idx + 1} ${name}`;
+        queryMapSelect.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = idx;
+        opt2.textContent = `#${idx + 1} ${name}`;
+        calibSelect.appendChild(opt2);
+      });
+
+      function parseBJInputToUtcMs(value) {
+        if (!value) return null;
+        const m = value.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+        if (!m) return null;
+        return Date.UTC(
+          parseInt(m[1], 10),
+          parseInt(m[2], 10) - 1,
+          parseInt(m[3], 10),
+          parseInt(m[4], 10),
+          parseInt(m[5], 10),
+          0
+        ) - BJ_OFFSET_MS;
+      }
+
+      function flashEl(el) {
+        el.classList.remove("flash");
+        void el.offsetWidth;
+        el.classList.add("flash");
+        setTimeout(() => el.classList.remove("flash"), 500);
+      }
+
+      function updateTimeQuery() {
+        const utcMs = parseBJInputToUtcMs(queryTimeInput.value);
+        if (utcMs === null) {
+          timeQueryResult.innerHTML = "<span>请输入有效的北京时间</span>";
+          return;
+        }
+        const info = getSlotInfo(utcMs);
+        const nextInfo = getSlotInfo(info.slotEndUtcMs);
+        const pStart = getBJParts(info.slotStartUtcMs);
+        const pEnd = getBJParts(info.slotEndUtcMs);
+        const slotStr = `${pStart.year}-${pad(pStart.month)}-${pad(pStart.day)} ${pad(pStart.hour)}:${pad(pStart.minute)} - ${pad(pEnd.hour)}:${pad(pEnd.minute)}`;
+        timeQueryResult.innerHTML = `
+          <div>该时段地图是 <span class="highlight">${info.mapName}</span></div>
+          <div class="sub">时段：${slotStr} · 下一张：${nextInfo.mapName}</div>
+        `;
+      }
+
+      function updateMapQuery(nowUtcMs) {
+        const targetIdx = parseInt(queryMapSelect.value, 10);
+        const nowInfo = getSlotInfo(nowUtcMs);
+        const stepsAhead = mod(targetIdx - nowInfo.mapIndex, MAPS.length);
+        const firstStart = nowInfo.slotStartUtcMs + stepsAhead * SLOT_MS;
+        const secondStart = firstStart + MAPS.length * SLOT_MS;
+        const thirdStart = secondStart + MAPS.length * SLOT_MS;
+
+        if (stepsAhead === 0) {
+          const remainMin = Math.max(1, Math.ceil((nowInfo.slotEndUtcMs - nowUtcMs) / 60000));
+          mapQueryResult.innerHTML = `
+            <div><span class="highlight">${MAPS[targetIdx]}</span> 正在进行中（剩余约 ${remainMin} 分钟）</div>
+            <div class="sub">下一次：${formatBJShortSlot(secondStart, nowUtcMs)}</div>
+            <div class="sub">再下次：${formatBJShortSlot(thirdStart, nowUtcMs)}</div>
+          `;
+        } else {
+          const totalWaitMins = Math.max(1, Math.ceil((firstStart - nowUtcMs) / 60000));
+          const waitHours = Math.floor(totalWaitMins / 60);
+          const waitMins = totalWaitMins % 60;
+          const waitStr =
+            waitHours > 0
+              ? waitMins > 0
+                ? `${waitHours}小时${waitMins}分钟后`
+                : `${waitHours}小时后`
+              : `${waitMins}分钟后`;
+          mapQueryResult.innerHTML = `
+            <div>最近一次：<span class="highlight">${formatBJShortSlot(firstStart, nowUtcMs)}</span>（${waitStr}）</div>
+            <div class="sub">下一次：${formatBJShortSlot(secondStart, nowUtcMs)}</div>
+            <div class="sub">再下次：${formatBJShortSlot(thirdStart, nowUtcMs)}</div>
+          `;
+        }
+      }
+
+      function renderFlowStrip(nowUtcMs) {
+        const nowInfo = getSlotInfo(nowUtcMs);
+        const offsets = [
+          { off: -1, label: "上一张", cls: "" },
+          { off: 0, label: "当前地图", cls: "active" },
+          { off: 1, label: "下一张", cls: "next" },
+          { off: 2, label: "再下一张", cls: "" }
+        ];
+        flowStripEl.innerHTML = offsets
+          .map(({ off, label, cls }) => {
+            const idx = mod(nowInfo.mapIndex + off, MAPS.length);
+            const start = nowInfo.slotStartUtcMs + off * SLOT_MS;
+            const pS = getBJParts(start);
+            const pE = getBJParts(start + SLOT_MS);
+            return `
+              <div class="flow-node ${cls}" data-map-idx="${idx}" title="点击查看「${MAPS[idx]}」轮换时间">
+                <span class="flow-kicker">${label}</span>
+                <span class="flow-name">${MAPS[idx]}</span>
+                <span class="flow-time">${pad(pS.hour)}:${pad(pS.minute)} - ${pad(pE.hour)}:${pad(pE.minute)}</span>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function renderSchedule(nowUtcMs) {
+        const nowInfo = getSlotInfo(nowUtcMs);
+        const items = [];
+
+        if (viewMode === "upcoming") {
+          for (let offset = 0; offset < MAPS.length; offset++) {
+            const idx = mod(nowInfo.mapIndex + offset, MAPS.length);
+            const slotStart = nowInfo.slotStartUtcMs + offset * SLOT_MS;
+            items.push({ idx, offset, slotStart });
+          }
+        } else {
+          for (let idx = 0; idx < MAPS.length; idx++) {
+            const offset = mod(idx - nowInfo.mapIndex, MAPS.length);
+            const slotStart = nowInfo.slotStartUtcMs + offset * SLOT_MS;
+            items.push({ idx, offset, slotStart });
+          }
+        }
+
+        mapListEl.innerHTML = items
+          .map(({ idx, offset, slotStart }) => {
+            const isCurrent = offset === 0;
+            const isNext = offset === 1;
+            const cls = isCurrent ? "map-item is-current" : isNext ? "map-item is-next" : "map-item";
+            const tag = isCurrent
+              ? '<span class="tag tag-now">当前</span>'
+              : isNext
+              ? '<span class="tag tag-next">下一张</span>'
+              : "";
+            return `
+              <div class="${cls}" data-map-idx="${idx}" title="点击查询「${MAPS[idx]}」的轮换时间">
+                <div class="map-item-top">
+                  <div class="map-item-name">
+                    <span class="map-seq">#${idx + 1}</span>
+                    <span>${MAPS[idx]}</span>
+                  </div>
+                  ${tag}
+                </div>
+                <div class="map-time">${formatBJShortSlot(slotStart, nowUtcMs)}</div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function tick(forceRender) {
+        const now = Date.now();
+        bjClockEl.textContent = formatBJClock(now);
+
+        const info = getSlotInfo(now);
+        const nextInfo = getSlotInfo(info.slotEndUtcMs);
+
+        currentMapNameEl.textContent = info.mapName;
+        currentSlotRangeEl.textContent = formatBJShortSlot(info.slotStartUtcMs, now);
+        nextMapNameEl.textContent = nextInfo.mapName;
+        nextSlotRangeEl.textContent = `(${formatBJShortSlot(nextInfo.slotStartUtcMs, now)})`;
+
+        const remainMs = Math.max(0, info.slotEndUtcMs - now);
+        const remainTotalSec = Math.floor(remainMs / 1000);
+        const mins = Math.floor(remainTotalSec / 60);
+        const secs = remainTotalSec % 60;
+        countdownTextEl.textContent = `${pad(mins)}:${pad(secs)}`;
+
+        const elapsedPct = Math.min(100, Math.max(0, ((now - info.slotStartUtcMs) / SLOT_MS) * 100));
+        progressFillEl.style.width = `${elapsedPct.toFixed(2)}%`;
+
+        document.title = `${info.mapName} - [S12]全面战场攻防地图轮换`;
+        updateMapQuery(now);
+
+        if (forceRender || lastRenderedSlot !== info.slotDiff) {
+          lastRenderedSlot = info.slotDiff;
+          renderFlowStrip(now);
+          renderSchedule(now);
+          calibSelect.value = info.mapIndex;
+        }
+      }
+
+      function selectMapByIndex(idx) {
+        queryMapSelect.value = String(idx);
+        updateMapQuery(Date.now());
+        flashEl(mapQueryResult);
+      }
+
+      // Events
+      queryTimeInput.addEventListener("input", updateTimeQuery);
+      document.getElementById("btnNow").addEventListener("click", () => {
+        queryTimeInput.value = formatBJDateTimeLocal(Date.now());
+        updateTimeQuery();
+        flashEl(timeQueryResult);
+      });
+
+      document.querySelectorAll(".chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const offsetMin = btn.getAttribute("data-offset-min");
+          const bjHour = btn.getAttribute("data-bj-hour");
+          let targetUtcMs = Date.now();
+          if (offsetMin !== null) {
+            targetUtcMs += parseInt(offsetMin, 10) * 60000;
+          } else if (bjHour !== null) {
+            const p = getBJParts(targetUtcMs);
+            targetUtcMs = Date.UTC(p.year, p.month - 1, p.day, parseInt(bjHour, 10), 0, 0) - BJ_OFFSET_MS;
+          }
+          queryTimeInput.value = formatBJDateTimeLocal(targetUtcMs);
+          updateTimeQuery();
+          flashEl(timeQueryResult);
+        });
+      });
+
+      queryMapSelect.addEventListener("change", () => {
+        updateMapQuery(Date.now());
+        flashEl(mapQueryResult);
+      });
+
+      mapListEl.addEventListener("click", (e) => {
+        const card = e.target.closest(".map-item");
+        if (card) selectMapByIndex(card.getAttribute("data-map-idx"));
+      });
+
+      flowStripEl.addEventListener("click", (e) => {
+        const node = e.target.closest(".flow-node");
+        if (node) selectMapByIndex(node.getAttribute("data-map-idx"));
+      });
+
+      tabUpcomingBtn.addEventListener("click", () => {
+        viewMode = "upcoming";
+        tabUpcomingBtn.classList.add("active");
+        tabOrderBtn.classList.remove("active");
+        renderSchedule(Date.now());
+      });
+
+      tabOrderBtn.addEventListener("click", () => {
+        viewMode = "order";
+        tabOrderBtn.classList.add("active");
+        tabUpcomingBtn.classList.remove("active");
+        renderSchedule(Date.now());
+      });
+
+      document.getElementById("btnCalibApply").addEventListener("click", () => {
+        const now = Date.now();
+        const desiredIdx = parseInt(calibSelect.value, 10);
+        const slotDiff = Math.floor((now - DEFAULT_ANCHOR_UTC_MS) / SLOT_MS);
+        const baseIdx = mod(DEFAULT_ANCHOR_INDEX + slotDiff, MAPS.length);
+        indexOffset = mod(desiredIdx - baseIdx, MAPS.length);
+        try {
+          localStorage.setItem(OFFSET_KEY, String(indexOffset));
+        } catch (e) {}
+        tick(true);
+        updateTimeQuery();
+      });
+
+      document.getElementById("btnCalibReset").addEventListener("click", () => {
+        indexOffset = 0;
+        try {
+          localStorage.removeItem(OFFSET_KEY);
+        } catch (e) {}
+        tick(true);
+        updateTimeQuery();
+      });
+
+      const initNow = Date.now();
+      queryTimeInput.value = formatBJDateTimeLocal(initNow);
+      queryMapSelect.value = String(getSlotInfo(initNow).mapIndex);
+      tick(true);
+      updateTimeQuery();
+
+      setInterval(() => tick(false), 1000);
+    })();
+  </script>
+</body>
+</html>
