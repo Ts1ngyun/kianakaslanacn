@@ -1,94 +1,39 @@
 # Kiana's little universe
 
-[简体中文](README.zh-CN.md) · **English**
+献给《崩坏3》**琪亚娜·卡斯兰娜**的非商业粉丝小站，以月光与终焉为主题，零依赖纯前端构建。
 
-A non-commercial fan website dedicated to **Kiana Kaslana** from *Honkai Impact 3rd*. Inspired by the moonlight, amethyst, and stars of **Herrscher of Finality**, and the opening atmosphere of the [Graduation Trip PV](https://www.bilibili.com/video/BV1Kj411g7Lu/), it takes a train journey into her little universe.
+🌐 **在线访问**：[kianakaslana.cn](https://kianakaslana.cn) · [GitHub 留言板](https://github.com/Ts1ngyun/kianakaslanacn/issues)
 
-🌐 [Visit kianakaslana.cn](https://kianakaslana.cn)
+## 亮点
 
-## Features
+- **列车开场与终焉主视觉**：电影感出品卡、列车光影转场、月面星空视差与漂浮花瓣，支持跳过与重播。
+- **ODYSSEY 动画短片放映**：收录《Reburn》《女王降临》《最后一课》《天穹流星》《罪人挽歌》《渡尘》《薪炎永燃》《毕业旅行》八部官方短片，支持自动放映、拖拽进度与点击直达 B 站原片。
+- **琪宝请你听听歌**：在线播放《Da Capo》《飞鸟说》《Moon Halo》《Starfall》，氛围色随曲目切换（点击播放后才请求网易云音频）。
+- **FlyMe2theMoon**：隐藏在 12 个空白指示格后的 Q 版琪亚娜跑酷彩蛋，支持本地最高分记录与键盘/触屏操作。
+- **问候、祝福与无障碍**：按本地时间问候舰长、祝福弹窗、减少动态效果回退与底部动效开关。
 
-- **ODYSSEY (V4)**: eight official *Honkai Impact 3rd* animated shorts — *Reburn*, *Will of the Herrscher (Befall)*, *Final Lesson (Nightglow)*, *Meteoric Salvation (Starfall)*, *Lament of the Fallen (崩壊世界の歌姫)*, *Shattered Samsara (Rubia)*, *Everlasting Flames (Moon Halo)*, and *Graduation Trip (Da Capo)*. Sticky full-screen viewport with letterbox bars, Ken Burns camera moves, subtle 2.5D pointer drift, ambient particles, per-cut tinted light leaks, film grain, a running timecode, and a keyboard-accessible index. Clicking the active frame opens the official Bilibili video. The bottom screening deck adds **auto-play**, a **scrubbable progress slider**, and **optional soundtrack sync** (no audio loads until you click Play). Falls back to static clickable stills with reduced motion or the motion switch off.
-- **Cinematic polish (V4)**: painted lunar sky behind the hero, slow orbital rotation, breathing character aura, drifting Finality petals that react to the cursor, a camera HUD, kinetic title entrance, floating header with scroll-spy chapter links, reel progress bar, mood-tinted music atmosphere and track tags, end-credit roll with a pause/resume toggle, and a readability pass that raises the smallest text from 5–8px to 9–11px.
-- **Train opening**: a studio card and the site's emblem appear, followed by a carriage and light transition into the page. Plays on the first visit in a browser tab; supports skipping, Escape, and replay.
-- **Finality artwork**: character art, stars, orbital details, subtle mouse parallax, and scroll reveals, with layouts for phones, tablets, and PCs.
-- **Graduation Trip memories**: retains the original Kiana image, quotations, and fan copy, with a link to the official PV.
-- **Music from Kiana**: a purple player for Da Capo, 飞鸟说, Moon Halo, and Starfall. Supports play/pause, track switching, seeking, and volume, preserving volume across tracks. NetEase audio is requested only after Play; no music files are stored in the repository. Each song links to its original page.
-- **FlyMe2theMoon**: sealed by default behind 12 blank indicator slots; enter **↑ ↑ ↓ ↓ ← → ← → B A B A** on the keyboard (lighting up one slot per key, with no key hints shown) to unlock. Once unlocked, play a local chibi Kiana runner: jump over moon crystals and collect stars for 25 points each, with one of three random expressions preserved through pause/resume.
-- **Local records**: the personal best stays in the current browser, with no accounts or online leaderboard. Keyboard and touch controls are supported. The game pauses when switching tabs, leaving the game area, or resizing the screen.
-- **Greetings and blessing popup**: welcomes the captain according to the visitor's local clock; the blessing button opens a popup with `images/kiana.webp` and "琪亚娜祝你天天开心哦～". Copy is fan-written, not official character dialogue.
-- **Motion and accessibility**: respects reduced-motion preferences, provides a footer motion switch, keyboard focus indicators and status announcements, and a **Rolling back the year** link to return to the top.
+## 本地运行与测试
 
-Some mobile browsers reserve volume for device buttons; the player shows a corresponding hint. Song availability depends on NetEase and the visitor's region.
-
-## Run locally
-
-No dependency installation or build is required. Clone or download the repository and open `index.html` in a browser.
-
-The page artwork and game are local and work offline. Music, PV links, GitHub, and the guestbook require an internet connection. If browser storage is unavailable, records last only for the current session; clearing site data resets them.
-
-For a local HTTP preview with Node.js:
+无需安装依赖或构建，直接打开 `index.html` 即可浏览；也可以用 Node.js 启动本地预览：
 
 ```sh
-npm run dev
+npm run dev   # http://127.0.0.1:4177
+npm test      # 运行跑酷核心单元测试
 ```
 
-Visit **http://127.0.0.1:4177**. No `npm install` is needed. Set `PORT` to use another port.
+## 开源协议与版权声明
 
-### Game controls
+- **源代码协议**：本仓库自研前端与小游戏代码采用 **[MIT License](LICENSE)** 开源。
+- **版权归属**：本项目为非商业粉丝创作，与官方无隶属或背书关系。页面所使用的角色形象、名称、动画短片封面及相关素材版权归属于 **miHoYo / HoYoverse ©**；音乐版权归属于 **HOYO-MiX** 及相应演唱者与权利方所有。上述官方素材与音乐**不在 MIT 协议授权范围内**。详见 [DESIGN-SOURCES.md](DESIGN-SOURCES.md)。
 
-| Action | PC | Phone / tablet |
-| --- | --- | --- |
-| Start / restart | Start button, or focus the game and press Space / ↑ / W | Start button or tap the game |
-| Jump | Space / ↑ / W, click the game, or Jump button | Tap the game or Jump button |
-| Pause / resume | Pause button, or P / Escape while the canvas is focused | Pause / Continue button |
+---
 
-Game keys are captured only while the game is focused, allowing normal page scrolling elsewhere. There is no double jump. Records are separate per browser and site origin; `file://` storage behavior varies by browser.
+## English Summary
 
-## Version archives
+A build-free, non-commercial fan website dedicated to **Kiana Kaslana** (*Honkai Impact 3rd*), live at [kianakaslana.cn](https://kianakaslana.cn).
 
-- **`v3_finality/`**: the complete Finality (V3) site before the V4 cinema update, copied file-for-file. The only change is its V2 footer link, now `../v2_final/index.html`. Open `v3_finality/index.html` to view it.
-- **`v2_final/`**: the complete site before the Finality redesign. All 21 source files were preserved byte-for-byte, including its images, player, game, README, and `v1/`. Open `v2_final/index.html` to view it independently.
-- **`v1/`**: the original page, README, and image from commit `e1d7572`.
+- Features a cinematic train intro, Finality lunar hero, **ODYSSEY** scroll-played showcase linking to 8 official Bilibili animated shorts, a NetEase Cloud Music player, time-based greetings & blessing popup, and the hidden **FlyMe2theMoon** chibi runner unlocked behind 12 blank indicator slots.
+- Run locally with no install step by opening `index.html`, or via `npm run dev` (`http://127.0.0.1:4177`) and `npm test`.
+- Original source code is released under the **[MIT License](LICENSE)**. All character art, names, animated short covers, and related assets belong to **miHoYo / HoYoverse ©**; music rights belong to **HOYO-MiX** and the respective artists/rights holders, and are excluded from the MIT license.
 
-## Structure and technology
-
-Built with HTML5, CSS3, vanilla JavaScript, and Canvas 2D, without runtime dependencies. Hosted on GitHub Pages.
-
-```text
-index.html                  Current page
-css/finality.css            Finality theme, opening, and responsive styles
-css/cinema.css              V4 ODYSSEY, hero lens, secret gate, blessing popup, readability pass
-js/cinema.js                V4 ODYSSEY reel, secret gate, header spy, credits
-images/cinema/              V4 hero backdrop & 8 official animated short covers (WebP)
-js/experience.js            Opening, parallax, reveals, and motion switch
-js/site.js                  Local-time greetings and wishes
-js/music.js                 Online music player
-js/game-core.js              Runner physics, collisions, and scoring
-js/game.js                   Scene, controls, and local records
-js/character.js              Chibi expressions and animation
-images/finality/             Finality art, PV cover, and train environment
-images/                     Original images, runner atlas, and favicon
-scripts/serve.cjs            Optional local preview server
-tests/                      Game tests
-v3_finality/                Complete V3 archive
-v2_final/                   Complete V2 archive
-v1/                         Original V1 archive
-DESIGN-SOURCES.md            Asset sources and generation notes
-```
-
-Run game tests with Node.js 18 or later:
-
-```sh
-npm test
-```
-
-## Assets and disclaimer
-
-This is a **non-commercial fan creation**. All characters, names, animated short covers, and related assets belong to **miHoYo / HoYoverse ©**. Music rights belong to **HOYO-MiX** and the respective artists and rights holders. The project is not affiliated with or endorsed by the official creators.
-
-The train environment and chibi runner atlas were created using the built-in image generation tool and saved locally, with prompts alongside the assets. Sources for the Finality art and PV cover are listed in [DESIGN-SOURCES.md](DESIGN-SOURCES.md). Music streams from its original platform.
-
-## Author
-
-Created and maintained by [Ts1ngyun](https://github.com/Ts1ngyun), **with creative assistance from GPT6.1Astra**.
+Created and maintained by [Ts1ngyun](https://github.com/Ts1ngyun).
