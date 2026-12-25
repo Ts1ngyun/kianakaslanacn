@@ -979,7 +979,7 @@
     <!-- Full Rotation Schedule -->
     <section class="card">
       <div class="section-header">
-        <div class="section-title">完整轮换表（共 13 张 · 一轮 6.5 小时）</div>
+        <div class="section-title">完整轮换表（共 14 张 · 一轮 7 小时）</div>
         <div class="tabs">
           <button type="button" class="tab-btn active" id="tabUpcoming">即将轮换</button>
           <button type="button" class="tab-btn" id="tabOrder">固定顺序</button>
@@ -989,7 +989,7 @@
     </section>
 
     <footer>
-      <div>轮换顺序：摩格旧城区 → 天际港 → 烬区 → 攀升 → 临界点 → 贯穿 → 堑壕战 → 刀锋 → 断轨 → 风暴眼 → 断层 → 金字塔 → 余震</div>
+      <div>轮换顺序：烬区 → 攀升 → 临界点 → 贯穿 → 堑壕战 → 刀锋 → 断轨 → 风暴眼 → 断层 → 金字塔 → 余震 → 克劳狄斗兽场 → 摩格旧城区 → 天际港</div>
       <details>
         <summary>如遇停服维护导致轮换偏移，点此手动校准</summary>
         <div class="calib-row">
@@ -1005,8 +1005,6 @@
   <script>
     (function () {
       const MAPS = [
-        "摩格旧城区",
-        "天际港",
         "烬区",
         "攀升",
         "临界点",
@@ -1017,15 +1015,18 @@
         "风暴眼",
         "断层",
         "金字塔",
-        "余震"
+        "余震",
+        "克劳狄斗兽场",
+        "摩格旧城区",
+        "天际港"
       ];
 
       const SLOT_MS = 30 * 60 * 1000;
       const BJ_OFFSET_MS = 8 * 60 * 60 * 1000;
 
-      // Anchor: Beijing Time 2026-12-25 18:00:00 (UTC 10:00:00) -> 烬区 (index 2)
+      // Anchor: Beijing Time 2026-12-25 18:00:00 (UTC 10:00:00) -> 烬区 (index 0)
       const DEFAULT_ANCHOR_UTC_MS = Date.UTC(2026, 11, 25, 10, 0, 0);
-      const DEFAULT_ANCHOR_INDEX = 2;
+      const DEFAULT_ANCHOR_INDEX = 0;
 
       const OFFSET_KEY = "s12_warfare_map_offset_v1";
       const THEME_KEY = "s12_warfare_theme_v1";
