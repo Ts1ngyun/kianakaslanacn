@@ -1,0 +1,14 @@
+hero-backdrop.webp / hero-backdrop-960.webp:
+Generated with the built-in image generation tool (Nano Banana), 16:9, then resized to 1344w / 960w WebP in a browser canvas.
+Prompt: Night sky above the curved lunar horizon, violet/amethyst nebula upper right, luminous blue Earth on the right edge, fine stars, faint glowing petals; left 45% nearly empty for text; no characters.
+
+Official animated short covers (01-reburn.webp .. 08-dacapo.webp):
+Retrieved from the official Honkai Impact 3rd Bilibili channel ("崩坏3第一偶像爱酱", mid=27534330, series=1244138) and converted to WebP without upscaling. All animated short covers and related character assets belong to miHoYo / HoYoverse ©.
+- 01-reburn.webp:     https://www.bilibili.com/video/BV1Tx411V7be/ (Reburn)
+- 02-befall.webp:     https://www.bilibili.com/video/BV1aW411P7UJ/ (女王降临 / Befall)
+- 03-nightglow.webp:  https://www.bilibili.com/video/BV1Ut411v74a/ (最后一课 / Nightglow)
+- 04-starfall.webp:   https://www.bilibili.com/video/BV1U7411N7vr/ (天穹流星 / Starfall)
+- 05-lament.webp:     https://www.bilibili.com/video/BV1UT4y1J7xN/ (罪人挽歌 / 崩壊世界の歌姫)
+- 06-rubia.webp:      https://www.bilibili.com/video/BV1jN411o7zS/ (渡尘 / Rubia)
+- 07-moonhalo.webp:   https://www.bilibili.com/video/BV1b44y1q7Cb/ (薪炎永燃 / Moon Halo)
+- 08-dacapo.webp:     https://www.bilibili.com/video/BV1Kj411g7Lu/ (毕业旅行 / Da Capo)

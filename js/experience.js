@@ -39,7 +39,7 @@
       void body.offsetWidth;
       body.classList.add('just-arrived');
     }
-    try { sessionStorage.setItem('kiana-v3-arrived', '1'); } catch (_) {}
+    try { sessionStorage.setItem('kiana-v4-arrived', '1'); } catch (_) {}
     if (returnFocus) returnFocus.focus({ preventScroll: true });
     else if (document.activeElement === skip) {
       main.setAttribute('tabindex', '-1');
@@ -63,18 +63,20 @@
     returnFocus = manual ? replay : null;
     introActive = true;
     intro.classList.remove('is-leaving');
-    intro.dataset.phase = 'logo';
+    intro.dataset.phase = 'presents';
     intro.setAttribute('aria-hidden', 'false');
     root.classList.remove('intro-boot');
     void intro.offsetWidth;
     root.classList.add('intro-boot');
     setBlocked(true);
     skip.focus({ preventScroll: true });
-    introTimers.push(setTimeout(() => { intro.dataset.phase = 'travel'; }, 2050));
-    introTimers.push(setTimeout(() => { intro.dataset.phase = 'arrival'; }, 5000));
-    introTimers.push(setTimeout(() => finishIntro(true), 6400));
+    // Studio card -> emblem -> train -> arrival light. Every phase stays skippable.
+    introTimers.push(setTimeout(() => { intro.dataset.phase = 'logo'; }, 1500));
+    introTimers.push(setTimeout(() => { intro.dataset.phase = 'travel'; }, 3400));
+    introTimers.push(setTimeout(() => { intro.dataset.phase = 'arrival'; }, 6200));
+    introTimers.push(setTimeout(() => finishIntro(true), 7500));
     // Always release the page even if an animation or image fails.
-    window.kianaIntroSafety = setTimeout(() => finishIntro(false), 9000);
+    window.kianaIntroSafety = setTimeout(() => finishIntro(false), 10000);
   }
   skip.addEventListener('click', () => finishIntro(false));
   replay.addEventListener('click', () => {
@@ -99,11 +101,14 @@
     syncMotionLabel();
     if (!motion) finishIntro(false);
     try { localStorage.setItem('kiana-motion', motion ? 'on' : 'off'); } catch (_) {}
+    root.classList.toggle('motion-pref-off', !motion);
     updateStarLoop();
+    window.dispatchEvent(new CustomEvent('kiana:motion', { detail: { enabled: motion } }));
   }
   motionButton.addEventListener('click', () => setMotion(!motion));
   reduced.addEventListener('change', event => setMotion(!event.matches));
   syncMotionLabel();
+  window.kianaMotionEnabled = () => motion;
   if (root.classList.contains('intro-boot') && motion) startIntro();
   else {
     clearTimeout(window.kianaIntroSafety);
