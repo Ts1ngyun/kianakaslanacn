@@ -25,4 +25,4 @@ npm test      # 运行跑酷核心单元测试
 A non-commercial fan website for **Kiana Kaslana** (*Honkai Impact 3rd*), live at [kianakaslana.cn](https://kianakaslana.cn).
 Source code is licensed under **[MIT](LICENSE)**. All character art, animated short covers, and related assets belong to **miHoYo / HoYoverse ©**; music rights belong to **HOYO-MiX** and respective rights holders (excluded from MIT).
 
-Created and maintained by [Ts1ngyun](https://github.com/Ts1ngyun).
+Produced by [Ts1ngyun](https://github.com/Ts1ngyun) & Ty's Neon, Astra and Opus.
